@@ -92,3 +92,5 @@ The robot publishes its live telemetry under `state.reported`:
 - `langs`: Installed languages as `[{"en-US": 0}, {"fr-FR": 1}, ...]`
 
 ---
+
+## 3. Controlling from Home Assistant
