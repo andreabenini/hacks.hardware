@@ -69,3 +69,26 @@ Publish JSON with a root `state` object:
 | **Carpet Boost: High** | Max suction | `{"state": {"carpetBoost": false, "vacHigh": true}}` |
 | **Carpet Boost: Eco** | Low suction | `{"state": {"carpetBoost": false, "vacHigh": false}}` |
 | **Voice Language** | Index from `langs` | `{"state": {"language": 3}}` |
+
+### Commands (Topic: `cmd`)
+Publish JSON with command name, current unix epoch timestamp, and initiator:
+```json
+{
+  "command": "start",
+  "time": 1792601877,
+  "initiator": "localApp"
+}
+```
+Supported commands: `start`, `pause`, `stop`, `resume`, `dock`, `find`.
+
+### State Feedback (Topic: `shadow/update`)
+The robot publishes its live telemetry under `state.reported`:
+- `batPct`: Battery percentage (integer 0–100)
+- `bin.full`: Bin full status (`true`/`false`)
+- `cleanMissionStatus.phase`: Mission phase (`charge`, `run`, `stop`, `stuck`, `hmUsrDock`)
+- `cleanMissionStatus.cycle`: Cleaning cycle (`clean`, `quick`, `spot`, `none`)
+- `cleanMissionStatus.error`: Numeric error code (0 = OK)
+- `language`: Current voice language index
+- `langs`: Installed languages as `[{"en-US": 0}, {"fr-FR": 1}, ...]`
+
+---
