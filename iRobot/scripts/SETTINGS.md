@@ -94,3 +94,9 @@ The robot publishes its live telemetry under `state.reported`:
 ---
 
 ## 3. Controlling from Home Assistant
+Once added via the native **iRobot Roomba and Braava** integration:
+
+1. **Standard Entities:**
+   - `vacuum.roomba`: Start, Pause, Stop, Return to Base, Locate.
+   - `sensor.roomba_battery`: Battery percentage.
+   - `binary_sensor.roomba_bin_full`: Bin status.
