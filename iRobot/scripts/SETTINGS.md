@@ -100,3 +100,14 @@ Once added via the native **iRobot Roomba and Braava** integration:
    - `vacuum.roomba`: Start, Pause, Stop, Return to Base, Locate.
    - `sensor.roomba_battery`: Battery percentage.
    - `binary_sensor.roomba_bin_full`: Bin status.
+2. **Sending Custom Commands via HA Service:**
+   Use the `vacuum.send_command` service in Developer Tools or Automations:
+   ```yaml
+   action: vacuum.send_command
+   target:
+     entity_id: vacuum.roomba
+   data:
+     command: delta
+     params:
+       openOnly: false
+   ```
